@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алкины: тренажёр-тест, 10 класс</title>
+<meta name="description" content="Интерактивный тест по органической химии для 10 класса: номенклатура, изомерия, свойства и получение алкинов, расчётные задачи.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%97%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  body { margin: 0; padding: 1.5rem .75rem 3rem; background: #eef1f7; }
+  @media (prefers-color-scheme: dark) { body { background: #0e1424; } }
+</style>
+</head>
+<body>
+
+<!--
+  Этот файл можно разместить на Vercel или GitHub Pages как есть (переименуйте его в index.html).
+  Чтобы вставить тест в страницу своего сайта, скопируйте только то, что находится
+  между строками «НАЧАЛО БЛОКА» и «КОНЕЦ БЛОКА».
+  Задания лежат в списке QUESTIONS внутри блока <script>.
+-->
+<!-- ===== НАЧАЛО БЛОКА ===== -->
+<div class="akq" id="akq-root">
+  <div class="akq-prog" role="status" aria-live="polite">
+    <div class="akq-track"><div class="akq-fill"></div></div>
+    <div class="akq-count">Отвечено 0 из 15</div>
+  </div>
+  <div class="akq-title" role="heading" aria-level="2">Алкины: тест для 10 класса</div>
+  <div class="akq-lead">15 заданий, 20 баллов. Ответьте на все вопросы и нажмите «Проверить ответы»: тест покажет баллы и разберёт каждое задание.</div>
+  <div class="akq-result"></div>
+  <div class="akq-quiz"></div>
+  <div class="akq-actions">
+    <button class="akq-btn akq-check" type="button">Проверить ответы</button>
+    <button class="akq-btn akq-ghost akq-reset" type="button" hidden>Пройти заново</button>
+  </div>
+</div>
+
+<style>
+  .akq {
+    --paper: #fbfcfe; --grid: #dde6f4; --ink: #1c2540; --muted: #55607c;
+    --pen: #1f3fae; --pen-soft: #e8edfb; --margin: #d2514a; --line: #c5d0e6;
+    --ok: #1f7a4a; --ok-bg: #e4f4ea; --bad: #b23a34; --bad-bg: #fbe9e7;
+    --part: #8a5a00; --part-bg: #fdf1d6;
+    --serif: "Iowan Old Style", "PT Serif", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    position: relative; box-sizing: border-box; width: 100%; max-width: 760px; margin: 0 auto;
+    padding: 1.4rem 1rem 2rem 4.2rem; text-align: left;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink); font: 400 17px/1.55 var(--sans);
+    border: 1px solid var(--line); border-radius: 10px;
+  }
+  .akq *, .akq *::before, .akq *::after { box-sizing: border-box; }
+  .akq::before { content: ""; position: absolute; top: 0; bottom: 0; left: 3.3rem; width: 2px; background: var(--margin); opacity: .8; }
+
+  .akq .akq-prog { display: flex; align-items: center; gap: .9rem; font-size: .9rem; color: var(--muted); margin: 0 0 1.4rem; }
+  .akq .akq-track { flex: 1; height: 6px; background: var(--pen-soft); border-radius: 3px; overflow: hidden; }
+  .akq .akq-fill { height: 100%; width: 0; background: var(--pen); transition: width .25s ease; }
+  .akq .akq-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .akq .akq-title { font: 700 clamp(1.6rem, 4.5vw, 2.2rem)/1.2 var(--serif); color: var(--pen); margin: 0 0 .5rem; letter-spacing: -.01em; }
+  .akq .akq-lead { margin: 0 0 1.6rem; color: var(--muted); max-width: 58ch; }
+  .akq .akq-part { font: 600 1.05rem/1.3 var(--sans); color: var(--pen); margin: 2.4rem 0 .4rem; }
+
+  .akq .akq-q { position: relative; padding: 1.4rem 0 1.5rem; border-top: 1px solid var(--line); }
+  .akq .akq-part + .akq-q { border-top: 0; padding-top: .6rem; }
+  .akq .akq-num { position: absolute; left: -3.2rem; top: 1.25rem; width: 2.5rem; text-align: right; font: 700 1.5rem/1 var(--serif); color: var(--pen); }
+  .akq .akq-part + .akq-q .akq-num { top: .45rem; }
+  .akq .akq-meta { margin: 0 0 .35rem; font-size: .85rem; color: var(--muted); }
+  .akq .akq-text { margin: 0 0 .9rem; font: 400 1.15rem/1.5 var(--serif); color: var(--ink); }
+  .akq sub { font-size: .72em; line-height: 0; }
+
+  .akq .akq-opts { display: grid; gap: .45rem; }
+  .akq .akq-opt { display: flex; gap: .7rem; align-items: baseline; margin: 0; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); cursor: pointer; color: var(--ink); }
+  .akq .akq-opt:hover { border-color: var(--pen); }
+  .akq .akq-opt:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+  .akq .akq-opt input { accent-color: var(--pen); margin: 0; transform: translateY(2px); }
+  .akq .akq-l { font-weight: 600; min-width: 1.3rem; color: var(--pen); }
+  .akq .akq-opt.akq-right { border-color: var(--ok); background: var(--ok-bg); }
+  .akq .akq-opt.akq-wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .akq .akq-locked .akq-opt { cursor: default; }
+
+  .akq .akq-mrow { display: flex; gap: .8rem; align-items: center; justify-content: space-between; padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+  .akq .akq-mi { font-family: var(--serif); font-size: 1.08rem; }
+  .akq select, .akq .akq-txt {
+    font: 400 1rem/1.4 var(--sans); color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; margin: 0; height: auto; box-shadow: none;
+  }
+  .akq select { min-width: 4.2rem; }
+  .akq .akq-txt { width: min(100%, 22rem); }
+  .akq select:hover, .akq .akq-txt:hover { border-color: var(--pen); }
+  .akq select.akq-okf, .akq .akq-txt.akq-okf { border-color: var(--ok); background: var(--ok-bg); }
+  .akq select.akq-badf, .akq .akq-txt.akq-badf { border-color: var(--bad); background: var(--bad-bg); }
+  .akq .akq-fix { font-weight: 700; color: var(--ok); }
+  .akq .akq-mopts { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .15rem; font-size: 1rem; }
+  .akq .akq-mopts li { margin: 0; padding: 0; list-style: none; }
+  .akq .akq-mopts b { color: var(--pen); display: inline-block; min-width: 1.5rem; }
+  .akq .akq-hint { margin: .4rem 0 0; font-size: .85rem; color: var(--muted); }
+
+  .akq .akq-fb { margin-top: .9rem; padding: .7rem .9rem; border-radius: 6px; font-size: .95rem; }
+  .akq .akq-fb p { margin: 0; }
+  .akq .akq-fb p + p { margin-top: .35rem; }
+  .akq .akq-v { font-weight: 700; }
+  .akq .akq-s-ok .akq-fb { background: var(--ok-bg); } .akq .akq-s-ok .akq-v { color: var(--ok); }
+  .akq .akq-s-part .akq-fb { background: var(--part-bg); } .akq .akq-s-part .akq-v { color: var(--part); }
+  .akq .akq-s-bad .akq-fb, .akq .akq-s-empty .akq-fb { background: var(--bad-bg); }
+  .akq .akq-s-bad .akq-v, .akq .akq-s-empty .akq-v { color: var(--bad); }
+
+  .akq .akq-box { margin: 0 0 1.5rem; padding: 1.1rem 1.2rem; border: 2px solid var(--pen); border-radius: 8px; background: var(--paper); scroll-margin-top: 90px; }
+  .akq .akq-score { font: 700 2.4rem/1 var(--serif); color: var(--pen); margin: 0; }
+  .akq .akq-score small { font: 400 1rem var(--sans); color: var(--muted); }
+  .akq .akq-box p { margin: .5rem 0 0; }
+
+  .akq .akq-actions { margin-top: 2rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+  .akq .akq-btn {
+    font: 600 1rem/1.2 var(--sans); padding: .75rem 1.4rem; margin: 0; border-radius: 6px; cursor: pointer;
+    border: 2px solid var(--pen); background: var(--pen); color: #fff; text-transform: none; letter-spacing: 0; box-shadow: none;
+  }
+  .akq .akq-btn.akq-ghost { background: transparent; color: var(--pen); }
+  .akq .akq-btn:hover { filter: brightness(1.1); }
+  .akq [hidden] { display: none !important; }
+  .akq :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+  @media (max-width: 560px) {
+    .akq { font-size: 16px; padding-left: 3rem; padding-right: .8rem; }
+    .akq::before { left: 2.3rem; }
+    .akq .akq-num { left: -2.5rem; width: 1.8rem; font-size: 1.25rem; }
+    .akq .akq-mrow { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .akq .akq-fill { transition: none; } }
+</style>
+
+<script>
+(function () {
+/* ============================================================
+   ЗАДАНИЯ. Здесь можно править тексты, варианты, ответы и баллы.
+   Формулы пишутся юникодными индексами: C₄H₈, CₙH₂ₙ.
+   type: single | multi | match | input
+   correct: номера верных вариантов (с нуля: А — 0, Б — 1, ...)
+   answer:  для match, номер верного варианта для каждой строки
+   accept:  допустимые ответы для input (регистр, пробелы, тире,
+            русская «С» вместо латинской C и индексы не важны)
+   ============================================================ */
+var QUESTIONS = [
+  { part: "Часть 1. Общая формула, номенклатура, изомерия",
+    type: "single", points: 1,
+    text: "Какая формула является общей формулой алкинов?",
+    options: ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙH₂ₙ₋₆"],
+    correct: [2],
+    explain: "Общая формула алкинов CₙH₂ₙ₋₂. Такую же формулу имеют алкадиены, поэтому алкины и алкадиены изомерны друг другу (межклассовая изомерия)." },
+
+  { type: "input", points: 1,
+    text: "Назовите по номенклатуре ИЮПАК вещество со структурной формулой CH≡C–CH₂–CH₃. Запишите название.",
+    hint: "Положение тройной связи указывается цифрой через дефис, например: пентин-2.",
+    accept: ["бутин-1", "бутин1"],
+    answerText: "бутин-1",
+    explain: "Главная цепь из четырёх атомов углерода, тройная связь начинается у первого атома." },
+
+  { type: "single", points: 1,
+    text: "Как называется вещество со структурной формулой CH₃–C≡C–CH(CH₃)–CH₃ по номенклатуре ИЮПАК?",
+    options: ["4-метилпентин-2", "2-метилпентин-3", "2-метилпентин-4", "4-метилпентин-3"],
+    correct: [0],
+    explain: "Главная цепь из пяти атомов углерода, тройная связь между вторым и третьим атомами, метильный радикал у четвёртого. Нумерация идёт с того конца, к которому ближе тройная связь." },
+
+  { type: "match", points: 2,
+    text: "Установите соответствие между структурной формулой алкина и его названием.",
+    items: ["CH≡CH", "CH₃–C≡CH", "CH≡C–CH₂–CH₂–CH₃", "CH₃–C≡C–CH₂–CH₃"],
+    options: ["пропин", "этин (ацетилен)", "пентин-1", "пентин-2", "бутин-1"],
+    answer: [1, 0, 2, 3],
+    explain: "Бутин-1 (вариант Д) лишний." },
+
+  { type: "multi", points: 2,
+    text: "Выберите все вещества, которые являются изомерами бутина-1 C₄H₆.",
+    options: ["бутин-2", "бутадиен-1,3", "циклобутен", "бутен-1", "бутан", "пентин-1"],
+    correct: [0, 1, 2],
+    explain: "Все эти вещества имеют формулу C₄H₆: бутин-2 отличается положением тройной связи, бутадиен-1,3 и циклобутен относятся к другим классам. Бутен-1 имеет формулу C₄H₈, бутан C₄H₁₀, пентин-1 C₅H₈." },
+
+  { type: "input", points: 1,
+    text: "Сколько существует структурных изомеров-алкинов состава C₅H₈? Запишите число.",
+    accept: ["3", "три"],
+    answerText: "3",
+    explain: "Пентин-1, пентин-2 и 3-метилбутин-1." },
+
+  { part: "Часть 2. Химические свойства",
+    type: "single", points: 1,
+    text: "Какое вещество образуется при гидратации ацетилена (реакция Кучерова, катализатор HgSO₄, H₂SO₄)?",
+    options: ["этанол", "уксусный альдегид (этаналь)", "уксусная кислота", "этилен"],
+    correct: [1],
+    explain: "HC≡CH + H₂O → CH₃–CHO. Сначала образуется неустойчивый виниловый спирт CH₂=CH–OH, который сразу превращается в этаналь." },
+
+  { type: "multi", points: 2,
+    text: "Выберите все вещества, с которыми реагирует ацетилен.",
+    options: ["бромная вода", "водный раствор KMnO₄", "аммиачный раствор оксида серебра Ag₂O", "водный раствор NaOH", "метан"],
+    correct: [0, 1, 2],
+    explain: "Ацетилен обесцвечивает бромную воду и водный раствор KMnO₄, а с аммиачным раствором Ag₂O образует осадок ацетиленида серебра (качественная реакция на концевую тройную связь). С раствором NaOH и метаном он не реагирует." },
+
+  { type: "single", points: 1,
+    text: "Какое вещество образуется при присоединении 1 моль хлороводорода к 1 моль ацетилена (катализатор HgCl₂)?",
+    options: ["хлорэтан", "хлорэтен (винилхлорид)", "1,1-дихлорэтан", "1,2-дихлорэтан"],
+    correct: [1],
+    explain: "HC≡CH + HCl → CH₂=CHCl. Хлорэтен (винилхлорид) используют для получения поливинилхлорида." },
+
+  { type: "match", points: 2,
+    text: "Установите соответствие между реагентом (условиями) и основным продуктом его реакции с ацетиленом.",
+    items: ["H₂ (избыток, катализатор Ni, нагревание)", "H₂O (HgSO₄, H₂SO₄)", "Br₂ (избыток)", "аммиачный раствор Ag₂O"],
+    options: ["этан", "этаналь", "1,1,2,2-тетрабромэтан", "ацетиленид серебра", "этен"],
+    answer: [0, 1, 2, 3],
+    explain: "Этен (вариант Д) лишний. C₂H₂ + 2H₂ → C₂H₆; C₂H₂ + H₂O → CH₃CHO; C₂H₂ + 2Br₂ → CHBr₂–CHBr₂; HC≡CH + Ag₂O → AgC≡CAg + H₂O." },
+
+  { part: "Часть 3. Способы получения",
+    type: "multi", points: 2,
+    text: "Выберите все реакции, в которых можно получить ацетилен.",
+    options: ["взаимодействие карбида кальция CaC₂ с водой", "дегидрирование этилена (катализатор, нагревание)", "пиролиз метана (нагревание до 1500 °C)", "гидрирование ацетилена", "гидратация этилена"],
+    correct: [0, 1, 2],
+    explain: "CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂; CH₂=CH₂ → HC≡CH + H₂; 2CH₄ → C₂H₂ + 3H₂ (1500 °C). Гидрирование ацетилена даёт этен или этан, гидратация этилена даёт этанол." },
+
+  { type: "single", points: 1,
+    text: "Какое вещество образуется при нагревании 1,2-дибромэтана с избытком спиртового раствора KOH?",
+    options: ["этилен", "этанол", "ацетилен", "этан"],
+    correct: [2],
+    explain: "CH₂Br–CH₂Br + 2KOH (спирт.) → HC≡CH + 2KBr + 2H₂O. Отщепляются две молекулы бромоводорода." },
+
+  { part: "Часть 4. Расчётные задачи",
+    type: "input", points: 1,
+    text: "Рассчитайте объём ацетилена (н. у.) в литрах, который можно получить из 64 г карбида кальция при взаимодействии с водой (выход 75 %). Запишите число.",
+    accept: ["16.8", "16.8л"],
+    answerText: "16,8 л",
+    explain: "M(CaC₂) = 64 г/моль, n = 64 / 64 = 1 моль. По уравнению CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂ из 1 моль карбида получается 1 моль ацетилена, теоретический объём V = 1 · 22,4 = 22,4 л. С учётом выхода 75 %: 22,4 · 0,75 = 16,8 л." },
+
+  { type: "input", points: 1,
+    text: "Относительная плотность паров алкина по водороду равна 27. Запишите молекулярную формулу алкина.",
+    hint: "Формулу можно записывать обычными цифрами, например C3H8.",
+    accept: ["c4h6", "бутин", "бутин-1", "бутин-2"],
+    answerText: "C₄H₆",
+    explain: "M = 27 · 2 = 54 г/моль. Для CₙH₂ₙ₋₂: 14n − 2 = 54, откуда n = 4." },
+
+  { type: "input", points: 1,
+    text: "Какой объём кислорода (н. у.) в литрах потребуется для полного сгорания 5,6 л ацетилена? Запишите число.",
+    accept: ["14", "14.0"],
+    answerText: "14 л",
+    explain: "2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O. Объёмы газов относятся как коэффициенты: V(O₂) = 5,6 · 5 / 2 = 14 л." }
+];
+
+/* ============================================================
+   Ниже код тренажёра. Обычно его менять не нужно.
+   ============================================================ */
+var root = document.getElementById("akq-root");
+if (!root) return;
+var L = ["А", "Б", "В", "Г", "Д", "Е"];
+var TYPE_LABEL = { single: "Один ответ", multi: "Несколько ответов", match: "Соответствие", input: "Ввод ответа" };
+var SUB = { "₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ₙ":"n","₊":"+","₋":"−" };
+var TOTAL = QUESTIONS.reduce(function (s, q) { return s + q.points; }, 0);
+
+function fmt(s) {
+  return s.replace(/[\u2080-\u208B\u2099]+/g, function (m) {
+    return "<sub>" + Array.from(m).map(function (c) { return SUB[c]; }).join("") + "</sub>";
+  });
+}
+function balls(n) { return n === 1 ? "балл" : (n >= 2 && n <= 4 ? "балла" : "баллов"); }
+function norm(s) {
+  return s.toLowerCase()
+    .replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); })
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/ё/g, "е")
+    .replace(/[\s%]/g, "").replace(/,/g, ".").replace(/\.$/, "")
+    .replace(/с/g, "c").replace(/н/g, "h");
+}
+
+var quiz = root.querySelector(".akq-quiz");
+var resultBox = root.querySelector(".akq-result");
+var checkBtn = root.querySelector(".akq-check");
+var resetBtn = root.querySelector(".akq-reset");
+var fillEl = root.querySelector(".akq-fill");
+var countEl = root.querySelector(".akq-count");
+var checked = false;
+
+function build() {
+  checked = false;
+  quiz.innerHTML = "";
+  resultBox.innerHTML = "";
+  checkBtn.hidden = false;
+  resetBtn.hidden = true;
+
+  QUESTIONS.forEach(function (q, i) {
+    if (q.part) {
+      var h = document.createElement("div");
+      h.className = "akq-part";
+      h.textContent = q.part;
+      quiz.appendChild(h);
+    }
+    var sec = document.createElement("div");
+    sec.className = "akq-q";
+    sec.setAttribute("data-i", i);
+
+    var answer = "";
+    if (q.type === "single" || q.type === "multi") {
+      var kind = q.type === "single" ? "radio" : "checkbox";
+      answer = '<div class="akq-opts">' + q.options.map(function (o, k) {
+        return '<label class="akq-opt"><input type="' + kind + '" name="akq' + i + '" value="' + k + '"><span class="akq-l">' + L[k] + '</span><span>' + fmt(o) + '</span></label>';
+      }).join("") + "</div>";
+    } else if (q.type === "match") {
+      var letters = q.options.map(function (_, k) { return '<option value="' + k + '">' + L[k] + '</option>'; }).join("");
+      answer = "<div>" + q.items.map(function (it, k) {
+        return '<div class="akq-mrow"><span class="akq-mi">' + (k + 1) + ') ' + fmt(it) + '</span><span><select data-k="' + k + '" aria-label="Ответ для ' + (k + 1) + '"><option value="">—</option>' + letters + '</select> <span class="akq-fix"></span></span></div>';
+      }).join("") + "</div>" +
+      '<ul class="akq-mopts">' + q.options.map(function (o, k) { return '<li><b>' + L[k] + ')</b>' + fmt(o) + '</li>'; }).join("") + "</ul>";
+    } else {
+      answer = '<input class="akq-txt" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ваш ответ" aria-label="Ответ на задание ' + (i + 1) + '">' +
+               (q.hint ? '<p class="akq-hint">' + q.hint + '</p>' : "");
+    }
+
+    sec.innerHTML =
+      '<div class="akq-num">' + (i + 1) + '</div>' +
+      '<p class="akq-meta">' + TYPE_LABEL[q.type] + ' · ' + q.points + ' ' + balls(q.points) + '</p>' +
+      '<p class="akq-text">' + fmt(q.text) + '</p>' +
+      '<div class="akq-answer">' + answer + '</div><div class="akq-fb" hidden></div>';
+    quiz.appendChild(sec);
+  });
+  updateProgress();
+}
+
+function readAnswer(q, sec) {
+  if (q.type === "single" || q.type === "multi") {
+    return Array.from(sec.querySelectorAll("input:checked")).map(function (x) { return +x.value; });
+  }
+  if (q.type === "match") {
+    return Array.from(sec.querySelectorAll("select")).map(function (s) { return s.value === "" ? null : +s.value; });
+  }
+  return sec.querySelector(".akq-txt").value.trim();
+}
+function isAnswered(q, a) {
+  if (q.type === "match") return a.some(function (v) { return v !== null; });
+  if (q.type === "input") return a !== "";
+  return a.length > 0;
+}
+function updateProgress() {
+  var n = 0;
+  QUESTIONS.forEach(function (q, i) {
+    var sec = quiz.querySelector('.akq-q[data-i="' + i + '"]');
+    if (sec && isAnswered(q, readAnswer(q, sec))) n++;
+  });
+  fillEl.style.width = (n / QUESTIONS.length * 100) + "%";
+  countEl.textContent = "Отвечено " + n + " из " + QUESTIONS.length;
+}
+
+function grade(q, a) {
+  var pts = 0, ok = false;
+  if (q.type === "single") {
+    ok = a.length === 1 && q.correct.indexOf(a[0]) !== -1;
+    pts = ok ? q.points : 0;
+  } else if (q.type === "multi") {
+    var missing = q.correct.filter(function (k) { return a.indexOf(k) === -1; }).length;
+    var extra = a.filter(function (k) { return q.correct.indexOf(k) === -1; }).length;
+    var err = missing + extra;
+    pts = err === 0 ? q.points : (err === 1 ? 1 : 0);
+    ok = err === 0;
+  } else if (q.type === "match") {
+    var right = a.filter(function (v, k) { return v === q.answer[k]; }).length;
+    ok = right === q.answer.length;
+    pts = ok ? q.points : (right > q.answer.length / 2 ? 1 : 0);
+  } else {
+    ok = q.accept.map(norm).indexOf(norm(a)) !== -1;
+    pts = ok ? q.points : 0;
+  }
+  return { pts: pts, ok: ok };
+}
+function correctText(q) {
+  if (q.type === "single" || q.type === "multi")
+    return q.correct.map(function (k) { return L[k] + ") " + fmt(q.options[k]); }).join("; ");
+  if (q.type === "match")
+    return q.answer.map(function (v, k) { return (k + 1) + "–" + L[v]; }).join(", ");
+  return fmt(q.answerText);
+}
+
+function checkAll() {
+  if (checked) return;
+  checked = true;
+  var sum = 0, unanswered = 0;
+
+  QUESTIONS.forEach(function (q, i) {
+    var sec = quiz.querySelector('.akq-q[data-i="' + i + '"]');
+    var a = readAnswer(q, sec);
+    var answered = isAnswered(q, a);
+    var g = grade(q, a);
+    sum += g.pts;
+    if (!answered) unanswered++;
+
+    var status = g.ok ? "ok" : (g.pts > 0 ? "part" : (answered ? "bad" : "empty"));
+    sec.classList.add("akq-s-" + status, "akq-locked");
+
+    if (q.type === "single" || q.type === "multi") {
+      Array.from(sec.querySelectorAll(".akq-opt")).forEach(function (lab, k) {
+        var on = lab.querySelector("input").checked;
+        if (q.correct.indexOf(k) !== -1) lab.classList.add("akq-right");
+        else if (on) lab.classList.add("akq-wrong");
+      });
+    } else if (q.type === "match") {
+      Array.from(sec.querySelectorAll("select")).forEach(function (s, k) {
+        var good = a[k] === q.answer[k];
+        s.classList.add(good ? "akq-okf" : "akq-badf");
+        if (!good) s.parentNode.querySelector(".akq-fix").textContent = "→ " + L[q.answer[k]];
+      });
+    } else {
+      sec.querySelector(".akq-txt").classList.add(g.ok ? "akq-okf" : "akq-badf");
+    }
+    Array.from(sec.querySelectorAll("input, select")).forEach(function (x) { x.disabled = true; });
+
+    var verdict = g.ok ? "Верно" : (g.pts > 0 ? "Частично верно" : (answered ? "Неверно" : "Нет ответа"));
+    var fb = sec.querySelector(".akq-fb");
+    fb.hidden = false;
+    fb.innerHTML =
+      '<p><span class="akq-v">' + verdict + '.</span> ' + g.pts + ' из ' + q.points + ' ' + balls(q.points) + '.</p>' +
+      (g.ok ? "" : '<p>Правильный ответ: ' + correctText(q) + '</p>') +
+      '<p>' + fmt(q.explain) + '</p>';
+  });
+
+  var pct = sum / TOTAL;
+  var msg = pct >= 0.9 ? "Отличный результат: тема освоена."
+          : pct >= 0.7 ? "Хороший результат. Посмотрите разборы заданий с ошибками."
+          : pct >= 0.5 ? "Неплохо, но есть над чем поработать. Разберите ошибки и пройдите тест ещё раз."
+          : "Стоит повторить тему и вернуться к тесту.";
+  resultBox.innerHTML =
+    '<div class="akq-box"><p class="akq-score">' + sum + ' <small>из ' + TOTAL + ' баллов</small></p><p>' + msg + '</p>' +
+    (unanswered ? '<p>Без ответа: ' + unanswered + '.</p>' : "") + '</div>';
+
+  checkBtn.hidden = true;
+  resetBtn.hidden = false;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  resultBox.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+}
+
+quiz.addEventListener("input", updateProgress);
+quiz.addEventListener("change", updateProgress);
+checkBtn.addEventListener("click", checkAll);
+resetBtn.addEventListener("click", function () {
+  build();
+  root.scrollIntoView({ block: "start" });
+});
+build();
+})();
+</script>
+
+<!-- ===== КОНЕЦ БЛОКА ===== -->
+
+</body>
+</html>
